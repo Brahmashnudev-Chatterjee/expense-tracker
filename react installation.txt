@@ -1,0 +1,8 @@
+npm install express dotenv
+npm install -D nodemon
+npm install mongoose
+npm install bcryptjs jsonwebtoken
+
+npm install axios react-router-dom react-toastify react-icons
+npm install chart.js react-chartjs-2
+npm install chartjs-plugin-datalabels

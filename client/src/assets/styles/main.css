@@ -1,0 +1,349 @@
+/* src/assets/styles/main.css */
+
+/* Import a Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* CSS Variables for our color theme */
+:root {
+  --primary-color: #3498db;   /* Bright Blue */
+  --secondary-color: #2ecc71; /* Green */
+  --light-color: #ecf0f1;     /* Light Grey */
+  --dark-color: #1c1c1c;      /* Almost Black */
+  --white-color: #ffffff;
+  --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--dark-color); /* Base background */
+  color: var(--white-color);
+  line-height: 1.6;
+}
+
+/* === Universal Page Wrapper === */
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden; /* Crucial for containing the animated elements */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated background gradients */
+.page-container::before,
+.page-container::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(52, 152, 219, 0.2), transparent 70%);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  z-index: -1;
+}
+
+.page-container::before {
+  top: -10%; left: -10%;
+  animation-name: move-gradient-1;
+  animation-duration: 15s;
+}
+
+.page-container::after {
+  bottom: -10%; right: -10%;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.2), transparent 70%);
+  animation-name: move-gradient-2;
+  animation-duration: 20s;
+}
+
+@keyframes move-gradient-1 {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(100vw, 0); }
+  50% { transform: translate(100vw, 100vh); }
+  75% { transform: translate(0, 100vh); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes move-gradient-2 {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-100vw, 0); }
+  50% { transform: translate(-100vw, -100vh); }
+  75% { transform: translate(0, -100vh); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Main content fades in */
+.page-content {
+  text-align: center;
+  padding: 2rem;
+  animation: fadeIn 1.5s ease-in-out;
+  z-index: 10;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Header Styles === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: absolute;
+  width: 100%;
+  top: 0; left: 0;
+  z-index: 100;
+}
+.header .logo a {
+  color: var(--white-color); font-size: 1.5rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.header nav ul {
+  list-style: none; display: flex; gap: 15px;
+}
+
+/* === Button Styles === */
+.btn {
+  display: inline-block; background: var(--primary-color); color: var(--white-color); padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 1rem; transition: all 0.3s ease-in; box-shadow: var(--box-shadow);
+}
+.btn:hover {
+  transform: translateY(-3px); filter: brightness(1.1);
+}
+.btn-lg {
+  font-size: 1.2rem; padding: 15px 30px; font-weight: 600;
+}
+.btn-block {
+  width: 100%; margin-top: 1rem;
+}
+
+/* === Form Container (for Login/Register) === */
+.form-container {
+  background: rgba(28, 28, 28, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: var(--box-shadow);
+  width: 100%;
+  max-width: 500px;
+  z-index: 10;
+  animation: fadeIn 1s ease-in-out;
+}
+.heading {
+  font-size: 1.5rem; font-weight: 700; margin-bottom: 30px; text-align: center;
+}
+.heading p {
+  color: #aaa; font-size: 1rem;
+}
+.form-group label {
+  display: block; margin-bottom: 5px; font-weight: 600;
+}
+.form-group input, .form-group select {
+  width: 100%; padding: 12px; border: 1px solid #555; border-radius: 5px; font-size: 1rem; background: #333; color: var(--white-color);
+}
+.form-group input:focus {
+  outline: none; border-color: var(--primary-color);
+}
+.form-group {
+  margin-bottom: 1.5rem; /* This adds a 24px gap between form elements */
+}
+.footer {
+  background: rgba(0, 0, 0, 0.3);
+  color: #aaa;
+  text-align: center;
+  padding: 1rem 0;
+  /* margin-top: auto; Pushes footer to the bottom */
+  width: 100%;
+  z-index: 10;
+}
+.header nav ul li a {
+    color: var(--white-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+/* Expense List Styles */
+.expense-list {
+  margin-top: 2rem;
+}
+
+.month-header {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(28, 28, 28, 0.7);
+  backdrop-filter: blur(5px);
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.expense-item:hover {
+  transform: scale(1.02);
+}
+
+.expense-item__date {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.expense-item__description {
+  flex-grow: 1;
+  margin: 0 20px;
+  text-align: left;
+}
+
+.expense-item__description h4 {
+  margin-bottom: 3px;
+}
+
+.expense-item__description p {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.expense-item__price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-left: 20px;
+  transition: color 0.3s ease;
+}
+
+.delete-btn:hover {
+  color: #e74c3c; /* danger color */
+}
+/* Analytics Page Styles */
+.analytics-container {
+  width: 90%;
+  max-width: 1200px;
+}
+
+.summary-card {
+  background: rgba(28, 28, 28, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: var(--box-shadow);
+  margin-top: 2rem;
+}
+
+.summary-card h2 {
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.summary-card ul {
+  list-style: none;
+}
+
+.summary-card ul li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  padding: 10px 5px;
+  border-bottom: 1px solid #444;
+}
+
+.summary-card ul li:last-child {
+  border-bottom: none;
+}
+
+.total-amount {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.chart-container {
+  position: relative;
+  margin: auto;
+  height: 400px;
+  width: 400px;
+}
+.main-content {
+  flex: 1; /* This is the key property that makes the main area grow */
+  display: flex; /* This helps center the content that appears inside it */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* New Grid Layout for Charts */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+/* Container for the Line Chart */
+.chart-container-line {
+  position: relative;
+  margin: auto;
+  height: 400px;
+  width: 100%; /* Make it responsive */
+}
+.form-group-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.form-group-row > .btn {
+  flex: 1; /* Make buttons in a row share space */
+}
+.btn.btn-secondary {
+  background: #7f8c8d; /* Grey color for cancel button */
+}
+
+/* Styles for edit/delete icon buttons */
+.expense-item__actions {
+    display: flex;
+    gap: 1rem;
+    margin-left: 20px;
+}
+.action-btn {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+.edit-btn:hover {
+    color: var(--primary-color); /* Blue on hover */
+    transform: scale(1.2);
+}
+.delete-btn:hover {
+    color: #e74c3c; /* Red on hover */
+    transform: scale(1.2);
+}
